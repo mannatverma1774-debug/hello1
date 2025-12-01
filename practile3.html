@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practice 3: Animation & Responsive</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* 1. BUTTON HOVER EFFECTS (Pseudo-class) */
+        .interactive-btn {
+            background-color: #6154d6;
+            color: white;
+            padding: 15px 32px;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s; /* Smooth transition */
+        }
+
+        .interactive-btn:hover {
+            background-color: #2b8a82;
+            transform: scale(1.1); /* Makes button slightly larger */
+            box-shadow: 0px 5px 15px rgba(0,0,0,0.3);
+        }
+
+        /* 2. CSS ANIMATION (Keyframes) */
+        .anim-box {
+            width: 50px;
+            height: 50px;
+            background-color: orange;
+            margin: 50px auto;
+            position: relative;
+            
+            /* Calling the animation named 'bounce' */
+            animation-name: bounce;
+            animation-duration: 2s;
+            animation-iteration-count: infinite;
+        }
+
+        /* Defining the animation */
+        @keyframes bounce {
+            0%   { top: 0px; background-color: rgb(220, 83, 138); }
+            50%  { top: 50px; background-color: rgb(255, 242, 0); border-radius: 50%; }
+            100% { top: 0px; background-color: rgb(220, 83, 138) }
+        }
+
+        /* 3. MEDIA QUERY (Responsive Design) */
+        /* If screen is smaller than 600px (like a phone) */
+        @media (max-width: 600px) {
+            body {
+                background-color: #e0f7fa; /* Changes background on mobile */
+            }
+            .interactive-btn {
+                width: 100%; /* Button becomes full width on mobile */
+                background-color: #f66e44; /* Changes color on mobile */
+            }
+        }
+    </style>
+</head>
+<body>
+   <button class="interactive-btn">Click Me</button>
+
+    <hr style="margin: 40px 0;">
+
+    
+    <div class="anim-box"></div>
+
+</body>
+</html>
